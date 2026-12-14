@@ -14,8 +14,7 @@ public class Usuari
     
     [Required, MaxLength(100), EmailAddress]
     public string Email { get; set; } = null!;
-    
-    
+        
     public DateTime DataRegistre { get; set; }
     
     public int Karma { get; set; } = 0;

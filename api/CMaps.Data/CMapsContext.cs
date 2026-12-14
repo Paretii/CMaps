@@ -38,6 +38,7 @@ public class CMapsContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
+        //Recursiva
         mb.Entity<Zona>()
             .HasOne<Zona>(z => z.ZonaPare)
             .WithMany(z => z.Subzones)
@@ -48,7 +49,8 @@ public class CMapsContext : DbContext
             .HasOne(r => r.Usuari)
             .WithMany(u => u.Ressenyes)
             .HasForeignKey(r => r.UsuariID)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Restrict); 
+        
         // Índexs únics
         
         mb.Entity<Usuari>().HasIndex(u => u.NomUsuari).IsUnique();
