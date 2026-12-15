@@ -1,11 +1,69 @@
-@CMaps.Api_HostAddress = http://localhost:5110
-
-GET {{CMaps.Api_HostAddress}}/openapi/v1.json
-Accept: application/json
+@api = http://localhost:5080/api
 
 ###
-
-GET {{CMaps.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{api}}/funcionalitats
 
 ###
+GET {{api}}/zones
+
+###
+GET {{api}}/usuaris
+
+###
+GET {{api}}/llocs?cerca=Lavabo&pagina=1&mida=5
+
+###
+GET {{api}}/llocs?idZona=8&tipus=LAVABO
+
+###
+GET {{api}}/llocs/1
+
+###
+GET {{api}}/llocs/999
+
+###
+GET {{api}}/llocs/1/ressenyes?ordre=millors
+
+###
+GET {{api}}/llocs/999/ressenyes
+
+###
+POST {{api}}/llocs/7/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 3
+
+{ "neteja": 4, "olor": 3, "privacitat": 5, "comentari": "Net i ben cuidat" }
+
+###
+POST {{api}}/llocs/7/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 5
+
+{ "neteja": 7, "olor": 3, "privacitat": 5 }
+
+###
+POST {{api}}/llocs/7/ressenyes
+Content-Type: application/json
+
+{ "neteja": 4, "olor": 3, "privacitat": 5 }
+
+###
+POST {{api}}/llocs/1/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 1
+
+{ "neteja": 4, "olor": 3, "privacitat": 5 }
+
+###
+POST {{api}}/llocs/999/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 2
+
+{ "neteja": 4, "olor": 3, "privacitat": 5 }
+
+###
+POST {{api}}/llocs/10/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 3
+
+{ "neteja": 4, "olor": 3, "privacitat": 5 }

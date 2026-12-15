@@ -3,7 +3,6 @@ using CMaps.Data.Serveis;
 
 namespace CMaps.Api.Dtos;
 
-// Tot el lloc + zona i creador (combina taules) + mitjanes (calculat)
 
 public record LlocDetallDTO(
     int Id,
@@ -20,8 +19,8 @@ public record LlocDetallDTO(
     string? Horari,
     Enums.Estat Estat,
     DateTime DataAlta,
-    string Zona,              // l.Zona.Nom
-    string Creador,           // l.Creador.NomUsuari
-    Mitjanes Mitjanes,        // llocs.PuntuacioMitjana(id)
-    int NumRessenyes,         // l.Ressenyes.Count
-    List<string> Etiquetes);  // de moment, []
+    string Zona,
+    string Creador,
+    Mitjanes Mitjanes,
+    int NumRessenyes,
+    List<string> Etiquetes);

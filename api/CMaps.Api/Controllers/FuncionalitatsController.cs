@@ -3,7 +3,7 @@
 namespace CMaps.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]   // → /api/funcionalitats
+[Route("api/[controller]")]   
 public class FuncionalitatsController : ControllerBase
 {
     [HttpGet]
